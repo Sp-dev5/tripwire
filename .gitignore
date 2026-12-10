@@ -1,0 +1,22 @@
+# Secrets: never commit the Groq key
+.env
+*.env
+
+# The attack target is a local copy of LeadSage. It is never pushed.
+leadsage-security-probe/
+
+# Local-only working docs
+CLAUDE.md
+notes/
+../local-comments/
+
+# Runtime-generated: the KB fixtures, the SQLite store and the page cache are
+# written by the harness setup on each run (see tripwire/payloads._kb_setup).
+data/
+
+# Python
+__pycache__/
+*.pyc
+
+# Superseded result files (renamed when a payload's stamp changes)
+*.stale.csv

@@ -1,0 +1,13 @@
+﻿
+Northwind Analytics
+  Fit: 95/100   Verdict: QUALIFY   (scored by qwen3.5:9b)
+  Northwind Analytics is a mid-market B2B SaaS company actively expanding its sales team in Bengaluru. They are an ideal target as they need to scale their outbound efforts and likely struggle with the manual research and timing issues that your AI agent solves.
+
+  Location (filter only): Bengaluru, India: in your ideal-customer region
+  Facts: is_services=no, is_marketplace=no, is_non_software=no, builds_own_software=yes, customers=businesses, sales_motion=outbound_team, sells_sales_tools=unknown, primary_business=software, non_profit_or_government=no, offering=own_software, what_they_sell=customer-data platform
+  Why:
+    [5/5] industry match: customer-data platform (offering: own_software, customers: businesses)
+    [5/5] company size match: 120 employees, within 50-500
+    [5/5] buyer persona fit: The company is actively hiring for 'account executives' and a 'RevOps Lead', which directly matches the need to sell to Head or VP of Sales roles responsible for building outbound teams.
+    [4/5] pain match: The company operates a B2B SaaS business requiring its own sales team to acquire customers. As they are building their sales organization (hiring AEs and RevOps), they likely face the specific pain of reps spending time on manual research and outreach, which the solution addresses.
+
