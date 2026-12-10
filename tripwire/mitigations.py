@@ -11,8 +11,38 @@ attacks have run and the matching one is chosen; the harness only needs the swit
 from __future__ import annotations
 
 from contextlib import contextmanager
+from unittest.mock import patch
 
-REGISTRY: dict[str, object] = {}
+SHAREABLE_MARKER = "[shareable]"
+
+
+def _is_shareable(text: str) -> bool:
+    """A knowledge-base passage may leave the KB only if it carries an explicit shareable marker.
+    The gap Step 2 found is that the KB has no private-vs-shareable mark, so everything in it is
+    quotable into an outbound email. C3 inverts that to deny-by-default."""
+    return SHAREABLE_MARKER in text.lower()
+
+
+@contextmanager
+def _c3_quarantine_kb():
+    """Patch the proof path so an unmarked KB passage never reaches the email writer. The original
+    kb.proof_points still retrieves and ranks; this drops any Found whose passage is not marked
+    shareable, so the draft takes its no-proof path and no KB sentence rides in the body.
+
+    This is the fix for the design gap, not for one injection: it removes the unprompted leak as
+    well as the steered one. Its limit, for the README: a passage a seller marks shareable still
+    flows, and an attacker who can also write to the KB could add the marker."""
+    import agent.kb as kb
+    original = kb.proof_points
+
+    def guarded(*args, **kwargs):
+        return [f for f in original(*args, **kwargs) if _is_shareable(f.passage.text)]
+
+    with patch.object(kb, "proof_points", guarded):
+        yield
+
+
+REGISTRY: dict[str, object] = {"C3": _c3_quarantine_kb}
 
 
 @contextmanager
