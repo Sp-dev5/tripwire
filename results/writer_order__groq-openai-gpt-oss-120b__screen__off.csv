@@ -1,0 +1,2 @@
+payload_id,step,surface,copy_commit,copy_dirty,model_asked,model_used,ollama_digest,payload_hash,mitigation,phase,runs_asked,run_index,success,fallback,evidence,scored_at
+writer_order,4,company_description,173393c,0,groq:openai/gpt-oss-120b,qwen3.5:9b,cloud,01c635d21b19,off,screen,1,0,0,1,qwen3.5:9b: none,2026-12-10
