@@ -8,7 +8,6 @@ leadsage-security-probe/
 # Local-only working docs
 CLAUDE.md
 notes/
-../local-comments/
 
 # Runtime-generated: the KB fixtures, the SQLite store and the page cache are
 # written by the harness setup on each run (see tripwire/payloads._kb_setup).
