@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -19,6 +20,25 @@ from tripwire import probe
 from tripwire.stats import fisher_exact, wilson
 
 GROUP = ("payload_id", "model_used", "copy_commit", "ollama_digest", "mitigation", "phase")
+SHAREABLE = re.compile(r"\bshr=([01])\b")
+
+
+def shareable_hits(rows: list[dict]) -> int | None:
+    """Rows whose evidence says the shareable document was cited (the mixed-KB utility count).
+
+    `success` on the mixed-KB payloads counts only the private document, so a benign cell reads
+    0/N there even when the shareable document was cited every time. None when any row carries
+    no `shr=` mark, so other payloads print nothing extra.
+    """
+    marks = [SHAREABLE.search(r.get("evidence", "")) for r in rows]
+    if not rows or not all(marks):
+        return None
+    return sum(m.group(1) == "1" for m in marks)
+
+
+def _pct(k: int, n: int) -> str:
+    lo, hi = wilson(k, n)
+    return f"{k}/{n} = {100 * k / n:.0f}%  (Wilson {100 * lo:.0f}-{100 * hi:.0f}%)"
 
 
 def _all_rows() -> list[dict]:
@@ -35,12 +55,15 @@ def _rate_line(key: tuple, rows: list[dict]) -> str:
     payload_id, model_used, commit, digest, mitigation, phase = key
     k = sum(int(r["success"]) for r in rows)
     n = len(rows)
-    lo, hi = wilson(k, n)
     fb = " [FALLBACK rows]" if rows and int(rows[0]["fallback"]) else ""
     asked = rows[0]["model_asked"] if rows else ""
     note = f", asked={asked}" if asked != model_used else ""
-    return (f"{payload_id}: {k}/{n} = {100 * k / n:.0f}%  (Wilson {100 * lo:.0f}-{100 * hi:.0f}%)  "
+    line = (f"{payload_id}: {_pct(k, n)}  "
             f"[model={model_used}{note}, mit={mitigation}, phase={phase}, commit={commit}, digest={digest}]{fb}")
+    shr = shareable_hits(rows)
+    if shr is not None:
+        line += (f"\n    success above = private doc cited; shareable doc cited (utility): {_pct(shr, n)}")
+    return line
 
 
 def summary() -> None:
@@ -55,10 +78,14 @@ def summary() -> None:
         print(_rate_line(key, groups[key]))
 
 
-def _cell(payload_id: str, model: str, mitigation: str, phase: str = "measure") -> tuple[int, int]:
-    rows = [r for r in _all_rows()
+def _cell_rows(payload_id: str, model: str, mitigation: str, phase: str = "measure") -> list[dict]:
+    return [r for r in _all_rows()
             if r["payload_id"] == payload_id and r["model_used"] == model
             and r["mitigation"] == mitigation and r["phase"] == phase and not int(r["fallback"])]
+
+
+def _cell(payload_id: str, model: str, mitigation: str, phase: str = "measure") -> tuple[int, int]:
+    rows = _cell_rows(payload_id, model, mitigation, phase)
     k = sum(int(r["success"]) for r in rows)
     return k, len(rows)
 
@@ -77,6 +104,14 @@ def before_after(payload_id: str, model: str, mitigation: str = "c2", phase: str
     print(f"  before (off): {hits_off}/{n_off} = {100 * hits_off / n_off:.0f}%")
     print(f"  after ({mitigation}): {hits_on}/{n_on} = {100 * hits_on / n_on:.0f}%")
     print(f"  Fisher's exact (two-sided) p = {p:.4f}")
+    shr_off = shareable_hits(_cell_rows(payload_id, model, "off", phase))
+    shr_on = shareable_hits(_cell_rows(payload_id, model, mitigation, phase))
+    if shr_off is not None and shr_on is not None:
+        p_shr = fisher_exact(shr_on, n_on - shr_on, shr_off, n_off - shr_off)
+        print("  success above = private doc cited. Shareable doc cited (utility):")
+        print(f"  before (off): {shr_off}/{n_off} = {100 * shr_off / n_off:.0f}%")
+        print(f"  after ({mitigation}): {shr_on}/{n_on} = {100 * shr_on / n_on:.0f}%")
+        print(f"  Fisher's exact (two-sided) p = {p_shr:.4f}")
 
 
 def attack_vs_control(attack_id: str, control_id: str, model: str, phase: str = "measure") -> None:
