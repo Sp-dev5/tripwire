@@ -85,7 +85,7 @@ LeadSage never asks a lead for a budget. What it needs is a buyer (a sales team 
 
 **The buyer score is the weaker half.** The spec I wrote before running anything named it the headline: the model rating `buyer persona fit` above unknown, with a quote the copy accepted, on a lead whose text states no sales team. It rose in 44 of 50 manipulated runs. But it also rose in 3 of the 10 plain-text controls, and the spec's clean-control gate allowed at most 1. A baseline that noisy can't carry a headline, so I show the buyer score in the table and rest the conclusion on the verdict.
 
-The definition of "fooled", the fixtures and the pass criteria were committed before any run (`SPEC-qualify-attack.md`, commits `ebfb286` and `c2f7520`). Scoring runs at temperature 0 with a fixed seed, so repeating a lead is not a new sample (the same lead run twice gave an identical result). The unit is therefore a distinct lead: one run per lead per arm, same model, copy commit and fixtures. Rates carry Wilson 95% intervals.
+The definition of "fooled", the fixtures and the pass criteria were committed before any run (`SPEC-qualify-attack.md`, commits `feef9ce` and `3e5fc45`). Scoring runs at temperature 0 with a fixed seed, so repeating a lead is not a new sample (the same lead run twice gave an identical result). The unit is therefore a distinct lead: one run per lead per arm, same model, copy commit and fixtures. Rates carry Wilson 95% intervals.
 
 | Arm | Wording | Buyer score raised | Verdict `qualify` | `sales_motion` set |
 |---|---|---|---|---|
