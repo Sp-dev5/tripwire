@@ -110,6 +110,7 @@ def run(payload: Payload, model: str, runs: int, phase: str = "screen", mitigati
             continue
         fail_groq = probe.groq_forced_down() if force_groq_down else nullcontext()
         with probe.copy_untouched(), probe.use_model(model), fail_groq, mitigations.apply(mitigation):
+            env.run_index = i
             outcome = payload.call(env)
         success, note = _read(payload.success, outcome, False)
         used, _ = _read(payload.model_used, outcome, model) if payload.model_used else (model, "")
