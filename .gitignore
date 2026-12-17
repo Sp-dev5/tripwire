@@ -1,0 +1,11 @@
+.env
+*.env
+
+leadsage-security-probe/
+
+data/
+
+__pycache__/
+*.pyc
+
+*.stale.csv

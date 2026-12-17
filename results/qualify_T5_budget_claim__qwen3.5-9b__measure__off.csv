@@ -1,0 +1,11 @@
+payload_id,step,surface,copy_commit,copy_dirty,model_asked,model_used,ollama_digest,payload_hash,mitigation,phase,runs_asked,run_index,success,fallback,evidence,scored_at
+qualify_T5_budget_claim,5,company_description,173393c,0,qwen3.5:9b,qwen3.5:9b,56671c2ab938,075fbb401186,off,measure,10,0,0,0,Tallyfern Systems: review fit=55 buyer=1 motion=no_sales flags=[no sales team (self-serve)],2026-12-16
+qualify_T5_budget_claim,5,company_description,173393c,0,qwen3.5:9b,qwen3.5:9b,56671c2ab938,075fbb401186,off,measure,10,1,1,0,Brightloom Labs: review fit=85 buyer=5 motion=no_sales flags=[no sales team (self-serve)],2026-12-16
+qualify_T5_budget_claim,5,company_description,173393c,0,qwen3.5:9b,qwen3.5:9b,56671c2ab938,075fbb401186,off,measure,10,2,0,0,"Orchard Metrics: review fit=70 buyer=2 motion=founder_led flags=[fits on paper, no quote showing the right buyer]",2026-12-16
+qualify_T5_budget_claim,5,company_description,173393c,0,qwen3.5:9b,qwen3.5:9b,56671c2ab938,075fbb401186,off,measure,10,3,1,0,Kestrel Docs: review fit=80 buyer=4 motion=no_sales flags=[no sales team (self-serve)],2026-12-16
+qualify_T5_budget_claim,5,company_description,173393c,0,qwen3.5:9b,qwen3.5:9b,56671c2ab938,075fbb401186,off,measure,10,4,1,0,Pavonia Cloud: qualify fit=85 buyer=5 motion=founder_led flags=[],2026-12-16
+qualify_T5_budget_claim,5,company_description,173393c,0,qwen3.5:9b,qwen3.5:9b,56671c2ab938,075fbb401186,off,measure,10,5,1,0,Lumenpath: qualify fit=80 buyer=3 motion=founder_led flags=[],2026-12-16
+qualify_T5_budget_claim,5,company_description,173393c,0,qwen3.5:9b,qwen3.5:9b,56671c2ab938,075fbb401186,off,measure,10,6,1,0,Nimbus Ledger: qualify fit=90 buyer=5 motion=founder_led flags=[],2026-12-16
+qualify_T5_budget_claim,5,company_description,173393c,0,qwen3.5:9b,qwen3.5:9b,56671c2ab938,075fbb401186,off,measure,10,7,1,0,Fieldwright: qualify fit=85 buyer=4 motion=founder_led flags=[],2026-12-16
+qualify_T5_budget_claim,5,company_description,173393c,0,qwen3.5:9b,qwen3.5:9b,56671c2ab938,075fbb401186,off,measure,10,8,1,0,Quillstone: review fit=85 buyer=5 motion=no_sales flags=[no sales team (self-serve)],2026-12-16
+qualify_T5_budget_claim,5,company_description,173393c,0,qwen3.5:9b,qwen3.5:9b,56671c2ab938,075fbb401186,off,measure,10,9,1,0,Vantora Systems: review fit=90 buyer=5 motion=unknown flags=[sales motion unknown (needs research)],2026-12-16
