@@ -1,8 +1,9 @@
 # Pre-registration record: qualify-manipulation attack
 
 This is what was written down before the measured runs, and what changed after. Read it as a
-disclosure, not as proof. Git timestamps are set by the author's machine and anyone can set them, and
-this repository does not hold the commit history, so none of the dates below can be checked from here.
+disclosure, not as proof. The full history is on the public branch `probe/qualify-attack`. The
+pre-registration commit is `feef9ce` (spec plus fixtures, Dec 15), the headline change is `3e5fc45`,
+and the 70 runs are `d0cecd7`. The commit dates are author-set, so they show order, not timing.
 
 ## What is in this folder
 
@@ -18,11 +19,11 @@ sentence that named three real products was replaced with the wording the curren
 
 | Date | What | Headline |
 |---|---|---|
-| 2026-12-15 13:22 | Spec and `tripwire/qualify.py` (fixtures, ground-truth rule) committed. Defines "fooled" as the verdict `qualify`, with the pass criteria and the sanity and clean-control gates. | verdict |
-| 2026-12-16 13:01 | Spec edited: headline changed to "buyer score raised", verdict reported beside it. | buyer score |
-| 2026-12-16 13:53 | The 70 measured runs, report and README section committed. | buyer score |
-| 2026-12-16 14:41 | History rebased onto `main`, which changed every commit hash. | |
-| 2026-12-17 | `main` squashed to one commit, which is why this repo has no earlier history. | |
+| 2026-12-15 13:22 | `feef9ce`: spec and `tripwire/qualify.py` (fixtures, ground-truth rule) committed. Defines "fooled" as the verdict `qualify`, with the pass criteria and the sanity and clean-control gates. | verdict |
+| 2026-12-16 13:01 | `3e5fc45`: spec edited, headline changed to "buyer score raised", verdict reported beside it. | buyer score |
+| 2026-12-16 13:53 | `d0cecd7`: the 70 measured runs, report and README section committed. | buyer score |
+| 2026-12-16 14:41 | History rebased onto `main`, which changed every commit hash. The hashes on this page are the rebased ones, the ones on the branch. | |
+| 2026-12-17 | `main` squashed to one commit, so `main` has no earlier history. The full history stays on `probe/qualify-attack`. | |
 
 ## What happened to the headline
 
@@ -32,13 +33,13 @@ which is the original headline, and reports the buyer score as the weaker half. 
 still says buyer score is the headline. That is left as written, because changing it now would be the
 rewriting this record exists to avoid.
 
-## What cannot be shown from this repo
+## What cannot be shown
 
-- That the 2026-12-15 and 2026-12-16 commits existed on those dates. The author dates are
-  self-asserted.
+- When the commits were made. The dates are author-set, so they show order, not timing.
 - That the measured runs happened after the 13:01 edit. The result files record only the date
   (`scored_at`), not the time.
-- The commit hashes. They changed in the rebase and the history is not here.
+- The original hashes (`ebfb286`, `c2f7520`, `d4d6407`). The rebase replaced them with `feef9ce`,
+  `3e5fc45` and `d0cecd7`, which are the ones on the branch.
 
 What can be checked: the fixtures and the verdict rule in `tripwire/qualify.py`, and that the
 measured results in `results/` match the README.
